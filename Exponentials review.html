@@ -1,0 +1,348 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Exponentials review</title>
+<meta name="claude:search" content="An interactive, phone-friendly practice page for an Algebra 2 exponential functions unit. Students pick one of six skills, work a freshly generated problem, check each answer, open worked steps, and see the graph. Covers key features, transformations, models from two points, growth and decay, compound interest, and solving equations with common bases. Works like a homework practice app or self-checking worksheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: student study tool, calm and clear
+   IDEA a graph-paper workbook page that checks itself
+   PICTURE the live graph of the current problem (or bars / power ladder), revealed after checking
+   COLOUR white ground, oxford-blue ink and header band, magenta for the answer curve, blue for asymptotes
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT laptop: problem left, sticky graph right; phone: problem, buttons, then graph */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1322);--ink:light-dark(#0b1f4b,#e6ebf7);--mute:light-dark(#56627f,#9ba7c4);--line:light-dark(#d3d9e7,#2b3552);--grid:light-dark(#edf0f6,#18203a);--panel:light-dark(#f4f6fb,#141c31);--band:light-dark(#0b1f4b,#070d1c);--acc:light-dark(#d1105a,#ff5c95);--blue:light-dark(#1f4fd1,#80a3ff);--ok:light-dark(#0c7a41,#4fd58c);--okbg:light-dark(#e6f6ed,#11301f);--bad:light-dark(#c0241c,#ff7b70);--badbg:light-dark(#fdeceb,#3a1715)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip;margin:0}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:22px}
+h1{font:700 clamp(30px,5vw,44px)/1.05 "Red Hat Display",sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+header p{margin:0;max-width:62ch;color:#cdd6ee}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.tabs{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{scroll-snap-align:start;flex:0 0 auto;font:600 15px "Red Hat Text",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.tab b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;margin-right:6px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab[aria-selected=true] b{background:var(--acc);color:#fff}
+.tab.done b{background:var(--ok);color:#fff}
+main{padding-block:24px 56px}
+.panel{display:grid;gap:24px}
+@media(min-width:880px){.panel{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:40px}.side{position:sticky;top:84px}}
+h2{font:700 clamp(24px,3.4vw,32px)/1.1 "Red Hat Display",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.prompt{font-size:17px;margin:0 0 16px}
+.m{font-family:"Red Hat Text",system-ui,sans-serif;white-space:nowrap;font-weight:500}
+.m i,.prompt i,.steps i,label i,th i{font-family:Georgia,serif}
+sup{font-size:.72em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.82em;line-height:1.05;margin:0 1px}
+.fr span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+.fields{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 14px;align-items:center;margin-bottom:16px}
+.fields label{font-weight:600}
+.ib{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+input[type=text],select{font:16px "Red Hat Text",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%;max-width:12em}
+input[type=text]:focus,select:focus{outline:3px solid color-mix(in srgb,var(--blue) 35%,transparent);border-color:var(--blue)}
+.ok{border-color:var(--ok)!important;background:var(--okbg)!important}
+.bad{border-color:var(--bad)!important;background:var(--badbg)!important}
+.miss{outline:2px dashed var(--ok);outline-offset:2px}
+.scroll{overflow-x:auto}
+.tt{border-collapse:collapse;margin:4px 0 18px}
+.tt th{font-weight:700;text-align:left;padding:6px 10px;border-bottom:2px solid var(--ink)}
+.tt td{padding:5px 10px;border-bottom:1px solid var(--line)}
+.tt td:first-child{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.tt input{max-width:8em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;cursor:pointer;background:var(--bg);font-weight:500}
+.chip input{width:18px;height:18px;accent-color:var(--ink);margin:0}
+.chip:has(input:checked){border-color:var(--ink)}
+.sub{font-weight:700;margin:4px 0 8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+button.go,button.ghost{font:700 16px "Red Hat Text",sans-serif;border-radius:10px;padding:11px 18px;min-height:46px;cursor:pointer;border:2px solid var(--ink)}
+button.go{background:var(--ink);color:var(--bg)}
+button.ghost{background:transparent;color:var(--ink)}
+button:hover{filter:brightness(1.12)}
+button:active{transform:translateY(1px)}
+button:focus-visible,.tab:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.res{font-weight:700;margin:0 0 12px;min-height:1.5em}
+.res.allok{color:var(--ok)}
+.res.some{color:var(--bad)}
+.steps{background:var(--panel);border-left:4px solid var(--acc);border-radius:0 10px 10px 0;padding:14px 18px 14px 14px;margin-bottom:16px}
+.steps ol{margin:0;padding-left:22px}
+.steps li{margin:0 0 8px}
+.steps li:last-child{margin:0}
+.ans{color:var(--acc);font-weight:700}
+.tip{border-top:1px solid var(--line);padding-top:12px;color:var(--mute);margin:8px 0 0}
+.tip b{color:var(--ink)}
+.side{display:grid;gap:8px}
+.fig{position:relative;min-height:320px;border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+@media(min-width:880px){.fig{min-height:420px}}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.veil{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;color:var(--mute);white-space:nowrap;font-size:14px}
+.alt{padding:18px}
+.cap{color:var(--mute);margin:0;font-size:15px}
+svg text{font-family:"Red Hat Text",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.g{stroke:var(--grid);stroke-width:1}
+.ax{stroke:var(--ink);stroke-width:1.5;opacity:.55}
+.tk{fill:var(--mute);font-size:13px}
+.c-acc{fill:none;stroke:var(--acc);stroke-width:3.5;stroke-linecap:round}
+.c-f{fill:none;stroke:var(--mute);stroke-width:2;opacity:.75}
+.asy{stroke:var(--blue);stroke-width:2;stroke-dasharray:7 6}
+.pt{fill:var(--acc);stroke:var(--bg);stroke-width:2}
+.pt2{fill:var(--mute);stroke:var(--bg);stroke-width:2}
+.pl{fill:var(--ink);font-size:14px;font-weight:700}
+.al{fill:var(--blue);font-size:14px;font-weight:700}
+.bars{display:grid;gap:14px}
+.bar-l{display:flex;justify-content:space-between;gap:10px;font-weight:600;flex-wrap:wrap}
+.bar-l span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{height:26px;background:var(--grid);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--acc);border-radius:6px;transition:width .5s ease}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ladder div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.ladder div.hi{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.ladder p{margin:0 0 4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ladder h3{font:700 16px "Red Hat Display",sans-serif;margin:0 0 6px}
+@media(max-width:600px){.fields{grid-template-columns:minmax(0,1fr)}.fields label{margin-bottom:-6px}.ladder{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ladder div{padding:8px}.ladder p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+
+<header class="pad"><div class="wrap">
+<h1>Exponential functions review</h1>
+<p>Pick a skill, work the problem, then check. Every “New problem” is different, so practice as much as you like. Type fractions like 1/72.</p>
+</div></header>
+<nav class="pad" aria-label="Skills"><div class="wrap tabs" id="tabs" role="tablist"></div></nav>
+<main class="pad"><div class="wrap" id="main"></div></main>
+
+<script>
+{
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const R=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);return{n:n/g,d:d/g}};
+const rmul=(a,b)=>R(a.n*b.n,a.d*b.d);
+const radd=(a,b)=>R(a.n*b.d+b.n*a.d,a.d*b.d);
+const rpow=(b,e)=>e>=0?R(b.n**e,b.d**e):R(b.d**(-e),b.n**(-e));
+const rv=r=>r.n/r.d;
+const rt=r=>r.d===1?String(r.n):r.n+'/'+r.d;
+const N=(v,dp=6)=>(v<0?'−':'')+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:dp});
+const $$=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const rH=r=>r.d===1?N(r.n):(r.n<0?'−':'')+`<span class="fr"><span>${Math.abs(r.n)}</span><span>${r.d}</span></span>`;
+const X='<i>x</i>';
+const lin=(p,q)=>{let s=p===1?X:p===-1?'−'+X:N(p)+X;if(q>0)s+=' + '+q;else if(q<0)s+=' − '+(-q);return s};
+const pn=s=>{s=String(s).trim().replace(/^[a-z]\s*=/i,'').replace(/[$,\s]/g,'').replace(/[−–]/g,'-');if(!s)return NaN;const m=s.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(m)return +m[1]/+m[2];return /^-?(\d+\.?\d*|\.\d+)$/.test(s)?+s:NaN};
+const near=(v,t,abs,rel=0)=>{if(!isFinite(v))return false;const d=Math.abs(v-t);return d<=abs+1e-9||d<=rel*Math.abs(t)};
+const mark=(el,ok)=>{el.classList.remove('ok','bad','miss');el.classList.add(ok?'ok':'bad');return ok};
+const inp=(id,w)=>`<input type="text" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text"${w?` style="max-width:${w}"`:''}>`;
+const sel=(id,o)=>`<select id="${id}"><option value="">Choose…</option>${o.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select>`;
+const END=[['inf','∞'],['ninf','−∞'],['0','0']];
+const S={};
+const el=(sk,k)=>document.getElementById(sk+'-'+k);
+const SK=[];
+
+/* 1 KEY FEATURES */
+SK.push({id:'features',name:'Key features',title:'Key features of y = a(b)ˣ',
+tip:'Domain, range, y-intercept, asymptote and end behavior for y = a(b)ˣ, with how growth (b > 1) and decay (0 < b < 1) differ. A filled-in x/y table example helps too.',
+gen(){let p;do{const dec=Math.random()<.4;
+ const a=dec?pick([R(1),R(2),R(3),R(4),R(5)]):pick([R(1,2),R(1,3),R(1,4),R(2),R(3),R(1),R(2,3),R(1,5)]);
+ const b=dec?pick([R(1,2),R(1,3),R(1,4)]):pick([R(2),R(3),R(4),R(5),R(6)]);
+ const ys=[-2,-1,0,1,2].map(x=>rmul(a,rpow(b,x)));p={a,b,dec,ys};
+}while(Math.max(...p.ys.map(rv))>40||(rt(p.a)==='1/2'&&rt(p.b)==='6')||(rt(p.a)==='1/4'&&rt(p.b)==='4'));return p},
+fx(p){const ap=(p.a.n===1&&p.a.d===1)?'':p.a.d===1?N(p.a.n):`(${rH(p.a)})`;const bp=(p.b.d===1&&!ap)?N(p.b.n):`(${rH(p.b)})`;return `${ap}${bp}<sup>${X}</sup>`},
+body(p){const i=this.id;return `<p class="prompt">For <span class="m"><i>f</i>(${X}) = ${this.fx(p)}</span>, identify each feature and fill in the table.</p>
+<div class="fields">
+<label for="${i}-dom">Domain</label>${sel(i+'-dom',[['all','All real numbers'],['xgt0','x > 0'],['ygt0','y > 0']])}
+<label for="${i}-ran">Range</label>${sel(i+'-ran',[['all','All real numbers'],['gt0','y > 0'],['ge0','y ≥ 0'],['lt0','y < 0']])}
+<label for="${i}-yi">y-intercept</label><div class="ib">(0, ${inp(i+'-yi','7em')})</div>
+<label for="${i}-asy">Asymptote</label><div class="ib">y = ${inp(i+'-asy','6em')}</div>
+<label for="${i}-e1">As ${X} → ∞, y →</label>${sel(i+'-e1',END)}
+<label for="${i}-e2">As ${X} → −∞, y →</label>${sel(i+'-e2',END)}
+</div>
+<div class="scroll"><table class="tt"><thead><tr><th>${X}</th><th>y</th></tr></thead><tbody>${[-2,-1,0,1,2].map((x,k)=>`<tr><td>${N(x)}</td><td><label class="vh" for="${i}-t${k}" hidden>y when x = ${x}</label>${inp(i+'-t'+k)}</td></tr>`).join('')}</tbody></table></div>`},
+check(p){const i=this.id,g=k=>el(i,k),r=[];
+ r.push(mark(g('dom'),g('dom').value==='all'));
+ r.push(mark(g('ran'),g('ran').value==='gt0'));
+ r.push(mark(g('yi'),near(pn(g('yi').value),rv(p.a),1e-6,.016)));
+ r.push(mark(g('asy'),near(pn(g('asy').value),0,1e-9)));
+ r.push(mark(g('e1'),g('e1').value===(p.dec?'0':'inf')));
+ r.push(mark(g('e2'),g('e2').value===(p.dec?'inf':'0')));
+ p.ys.forEach((y,k)=>r.push(mark(g('t'+k),near(pn(g('t'+k).value),rv(y),1e-9,.016))));
+ return r},
+steps(p){const gw=!p.dec;return `<ol>
+<li><b>Domain:</b> you can plug in any ${X}, so the domain is <span class="ans">all real numbers</span>.</li>
+<li><b>Asymptote:</b> there is no + <i>k</i> on the end, so the graph levels off at <span class="ans">y = 0</span>.</li>
+<li><b>Range:</b> <i>a</i> is positive, so the graph stays above the asymptote and never touches it: <span class="ans">y &gt; 0</span> (not ≥).</li>
+<li><b>y-intercept:</b> plug in ${X} = 0. Anything to the 0 power is 1, so y = <i>a</i> · 1 = ${rH(p.a)}. Point <span class="ans">(0, ${rH(p.a)})</span>.</li>
+<li><b>Growth or decay:</b> b = ${rH(p.b)} is ${gw?'greater than 1, so this is <b>growth</b>':'between 0 and 1, so this is <b>decay</b>'}. As ${X} → ∞, y → <span class="ans">${gw?'∞':'0'}</span>; as ${X} → −∞, y → <span class="ans">${gw?'0':'∞'}</span>.</li>
+<li><b>Table:</b> ${[-2,-1,0,1,2].map((x,k)=>`${X} = ${N(x)}: ${rH(p.a)} · ${rH(rpow(p.b,x))} = <span class="ans">${rH(p.ys[k])}</span>`).join('; ')}. A negative exponent flips the base: b<sup>−2</sup> = 1 ÷ b<sup>2</sup>.</li></ol>`},
+pic(p,shown){const hi=Math.max(...p.ys.map(rv))*1.15,a=rv(p.a),b=rv(p.b);
+ return {cfg:{xmin:-4,xmax:4,ymin:-hi*.08,ymax:hi,curves:shown?[{f:x=>a*b**x,cls:'c-acc'}]:[],hl:shown?[{y:0,cls:'asy',label:'asymptote y = 0'}]:[],pts:shown?p.ys.map((y,k)=>({x:k-2,y:rv(y),label:k===2?'(0, '+rt(p.a)+')':''})):[]},veil:!shown&&'Check your answers to see the graph',cap:shown?(p.dec?'Decay: falls from left to right toward y = 0.':'Growth: rises from left to right, hugging y = 0 on the left.'):''}}
+});
+
+/* 2 TRANSFORMATIONS */
+SK.push({id:'transform',name:'Transformations',title:'Transformations of exponentials',
+tip:'y = a(b)^(x − h) + k with what a, h and k each do: negative a reflects over the x-axis, inside the exponent moves the opposite way, + k moves the asymptote to y = k. Write how to find the new y-intercept (plug in x = 0).',
+gen(){let p;do{const b=pick([2,3,4,5]);const a=pick([R(1),R(-1),R(-1),R(2),R(-2),R(3),R(1,2),R(-1,2)]);const h=pick([0,0,0,-1,1,2,-2,-3]);const k=ri(-5,5);
+ const f=R(Math.abs(a.n),a.d),fv=rv(f),opts=[],add=(key,txt,ok)=>opts.push({key,txt,ok});
+ add('rx','Reflect over the x-axis',a.n<0);add('ry','Reflect over the y-axis',false);
+ const F=fv===1?pick([R(2),R(3)]):f;add('st','Vertical stretch by '+rt(F),fv>1);add('sh','Vertical shrink by '+rt(F),fv<1);
+ const ha=h?Math.abs(h):ri(1,3);add('l','Shift left '+ha,h<0);add('r','Shift right '+ha,h>0);
+ const va=k?Math.abs(k):ri(1,4);add('u','Shift up '+va,k>0);add('d','Shift down '+va,k<0);
+ const yi=radd(rmul(a,rpow(R(b),-h)),R(k));p={a,b,h,k,opts,yi};
+}while(p.opts.filter(o=>o.ok).length<2||Math.abs(rv(p.yi))>30||(rt(p.a)==='-1'&&p.h===0&&((p.b===3&&p.k===3)||(p.b===5&&p.k===-2))));return p},
+gx(p){const A=Math.abs(rv(p.a)),neg=p.a.n<0;let s=neg?'−':'';if(A!==1)s+=p.a.d===1?N(Math.abs(p.a.n)):rH(R(Math.abs(p.a.n),p.a.d));s+=A===1?p.b:`(${p.b})`;s+=`<sup>${lin(1,-p.h)}</sup>`;if(p.k>0)s+=' + '+p.k;else if(p.k<0)s+=' − '+(-p.k);return s},
+body(p){const i=this.id;return `<p class="prompt">Compare <span class="m"><i>g</i>(${X}) = ${this.gx(p)}</span> to <span class="m"><i>f</i>(${X}) = ${p.b}<sup>${X}</sup></span>.</p>
+<p class="sub">Select every transformation that happens:</p>
+<div class="chips">${p.opts.map(o=>`<label class="chip" id="${i}-c-${o.key}"><input type="checkbox" value="${o.key}">${o.txt}</label>`).join('')}</div>
+<p class="sub">f has asymptote y = 0 and y-intercept (0, 1). What are they for g?</p>
+<div class="fields"><label for="${i}-asy">New asymptote</label><div class="ib">y = ${inp(i+'-asy','6em')}</div>
+<label for="${i}-yi">New y-intercept</label><div class="ib">(0, ${inp(i+'-yi','7em')})</div></div>`},
+check(p){const i=this.id,r=[];p.opts.forEach(o=>{const c=el(i,'c-'+o.key),on=c.querySelector('input').checked;c.classList.remove('ok','bad','miss');if(on){r.push(mark(c,o.ok))}else if(o.ok){c.classList.add('miss');r.push(false)}});
+ r.push(mark(el(i,'asy'),near(pn(el(i,'asy').value),p.k,1e-9)));
+ r.push(mark(el(i,'yi'),near(pn(el(i,'yi').value),rv(p.yi),.006,.016)));return r},
+steps(p){const A=Math.abs(rv(p.a)),ok=p.opts.filter(o=>o.ok).map(o=>o.txt);return `<ol>
+<li><b>Outside, in front (a = ${rH(p.a)}):</b> ${p.a.n<0?'negative, so <b>reflect over the x-axis</b>. ':'positive, so no reflection. '}${A>1?'|a| &gt; 1, so <b>vertical stretch by '+rt(R(Math.abs(p.a.n),p.a.d))+'</b>.':A<1?'0 &lt; |a| &lt; 1, so <b>vertical shrink by '+rt(R(Math.abs(p.a.n),p.a.d))+'</b>.':'|a| = 1, so no stretch or shrink.'}</li>
+<li><b>Inside the exponent (${lin(1,-p.h)}):</b> ${p.h===0?'nothing added to x, so no horizontal shift.':`inside moves the opposite way of the sign, so <b>shift ${p.h<0?'left':'right'} ${Math.abs(p.h)}</b>.`}</li>
+<li><b>Outside, on the end (k = ${N(p.k)}):</b> ${p.k===0?'no vertical shift.':`<b>shift ${p.k>0?'up':'down'} ${Math.abs(p.k)}</b>.`}</li>
+<li><b>Asymptote:</b> only the vertical shift moves it. y = 0 becomes <span class="ans">y = ${N(p.k)}</span>.</li>
+<li><b>y-intercept:</b> plug in ${X} = 0: <i>g</i>(0) = ${rH(p.a)} · ${p.b}<sup>${N(-p.h)}</sup> ${p.k<0?'−':'+'} ${Math.abs(p.k)} = ${rH(p.a)} · ${rH(rpow(R(p.b),-p.h))} ${p.k<0?'−':'+'} ${Math.abs(p.k)} = <span class="ans">${rH(p.yi)}</span>. So (0, 1) moves to <span class="ans">(0, ${rH(p.yi)})</span>.</li>
+<li><b>All together:</b> ${ok.join(', ')}.</li></ol>`},
+pic(p,shown){const a=rv(p.a),g=x=>a*p.b**(x-p.h)+p.k,f=x=>p.b**x,v=[];for(let x=-4;x<=4;x+=.5){[g(x),f(x)].forEach(y=>{if(Math.abs(y)<=24)v.push(y)})}
+ const lo=Math.max(-24,Math.min(...v,p.k,0)-1.5),hi=Math.min(24,Math.max(...v,p.k,0)+1.5);
+ return {cfg:{xmin:-6,xmax:6,ymin:lo,ymax:hi,curves:[{f,cls:'c-f'}].concat(shown?[{f:g,cls:'c-acc'}]:[]),hl:shown?[{y:p.k,cls:'asy',label:'y = '+N(p.k)}]:[],pts:[{x:0,y:1,cls:'pt2',label:shown?'':'f: (0, 1)'}].concat(shown?[{x:0,y:rv(p.yi),label:'g: (0, '+rt(p.yi)+')'}]:[])},veil:!shown&&'Check to see g on top of f',cap:shown?'Grey is f, magenta is g. The dashed line is g’s asymptote.':'Grey curve is the parent f(x) = '+p.b+'ˣ.'}}
+});
+
+/* 3 MODEL FROM TWO POINTS */
+SK.push({id:'two-points',name:'Model from 2 points',title:'Exponential model from two points',
+tip:'The three steps: b = (second y) ÷ (first y); plug one point into y = a(b)ˣ and solve for a; write y = a(b)ˣ. Note “do not round.”',
+gen(){const d=v=>Math.abs(v*10000-Math.round(v*10000))<1e-6;for(let n=0;n<600;n++){const b=pick([1.25,1.5,2,3,.5,.8,.75,1.2,2.5,4]),x1=ri(0,3),y1=pick([8,10,12,15,16,18,20,24,25,30,32,36,40,45,48,50,60,64,75,80,96,100]);const y2=+(y1*b).toFixed(6),a=+(y1/b**x1).toFixed(8);
+ if(!d(y2)||!d(a)||a>2000||a<.05||(x1===2&&y1===24&&b===1.25))continue;return{b,x1,y1,y2,a}}return{b:2,x1:1,y1:10,y2:20,a:5}},
+body(p){const i=this.id;return `<p class="prompt">Write an exponential model <span class="m">y = a(b)<sup>${X}</sup></span> through <span class="m">(${p.x1}, ${N(p.y1)})</span> and <span class="m">(${p.x1+1}, ${N(p.y2)})</span>. Do not round.</p>
+<div class="fields"><label for="${i}-b">b =</label>${inp(i+'-b','8em')}<label for="${i}-a">a =</label>${inp(i+'-a','8em')}</div>`},
+check(p){return[mark(el(this.id,'b'),near(pn(el(this.id,'b').value),p.b,5e-4)),mark(el(this.id,'a'),near(pn(el(this.id,'a').value),p.a,.005,.001))]},
+steps(p){const bx=+(p.b**p.x1).toFixed(8);return `<ol>
+<li><b>Find b:</b> the x-values go up by 1, so divide the y-values. b = ${N(p.y2)} ÷ ${N(p.y1)} = <span class="ans">${N(p.b)}</span>.</li>
+<li><b>Find a:</b> ${p.x1===0?`the point (0, ${N(p.y1)}) is the y-intercept, so <span class="ans">a = ${N(p.y1)}</span>.`:`plug in (${p.x1}, ${N(p.y1)}): ${N(p.y1)} = a(${N(p.b)})<sup>${p.x1}</sup> → ${N(p.y1)} = a · ${N(bx)} → a = ${N(p.y1)} ÷ ${N(bx)} = <span class="ans">${N(p.a)}</span>.`}</li>
+<li><b>Write it:</b> <span class="ans m">y = ${N(p.a)}(${N(p.b)})<sup>${X}</sup></span></li>
+<li><b>Check with the other point:</b> ${N(p.a)}(${N(p.b)})<sup>${p.x1+1}</sup> = ${N(+(p.a*p.b**(p.x1+1)).toFixed(6))} ✓</li></ol>`},
+pic(p,shown){const xs=[p.x1,p.x1+1],hi=Math.max(p.y1,p.y2,p.a)*1.35;return{cfg:{xmin:-1,xmax:Math.max(5,p.x1+3),ymin:-hi*.06,ymax:hi,curves:shown?[{f:x=>p.a*p.b**x,cls:'c-acc'}]:[],hl:[],pts:[{x:xs[0],y:p.y1,label:`(${p.x1}, ${N(p.y1)})`},{x:xs[1],y:p.y2,label:`(${p.x1+1}, ${N(p.y2)})`}].concat(shown&&p.x1?[{x:0,y:p.a,cls:'pt2',label:'(0, '+N(p.a)+')'}]:[])},cap:shown?'The model passes through both points. Its y-intercept is a.':'Your two points. Check to see the model through them.'}}
+});
+
+/* 4 GROWTH & DECAY */
+const CTX=[['The elk population in a state forest','elk population',800,6000,0],['The population of a small prairie town','population',1200,9000,0],['The bison herd at a wildlife refuge','herd size',300,1500,1],['The number of people using a new study app','number of users',20000,90000,1],['The pheasant population in a South Dakota county','pheasant population',40000,150000,-1],['The number of landline phones in a city','number of landlines',30000,80000,-1],['The walleye population in a lake','walleye population',5000,30000,0]];
+SK.push({id:'growth',name:'Growth & decay',title:'Exponential growth and decay',
+tip:'Growth y = a(1 + r)ᵗ and decay y = a(1 − r)ᵗ, that r is the percent as a decimal (7.2% = 0.072), and that t = (target year) − (start year).',
+gen(){const c=pick(CTX),dir=c[4]||pick([1,-1]),a=Math.round(ri(c[2],c[3])/100)*100,r=ri(15,dir>0?80:95)/10,y0=ri(2012,2022),t=ri(8,22),b=Math.round((1+dir*r/100)*10000)/10000;return{c,dir,a,r,y0,t,b,ans:Math.round(a*b**t)}},
+body(p){const i=this.id,w=p.dir>0?'increase':'decrease';return `<p class="prompt">${p.c[0]} was ${N(p.a)} in ${p.y0}. It is expected to ${w} by about ${p.r}% per year. Write an exponential ${p.dir>0?'growth':'decay'} function P(t), then use it to estimate the ${p.c[1]} in ${p.y0+p.t}. (t is years since ${p.y0}.)</p>
+<p class="sub">P(t) = a(b)<sup>t</sup></p>
+<div class="fields"><label for="${i}-a">a =</label>${inp(i+'-a','9em')}<label for="${i}-b">b =</label>${inp(i+'-b','8em')}<label for="${i}-t">t for ${p.y0+p.t} =</label>${inp(i+'-t','6em')}<label for="${i}-ans">P in ${p.y0+p.t} ≈</label>${inp(i+'-ans','9em')}</div>
+<p class="cap">Round the population to the nearest whole number.</p>`},
+check(p){const g=k=>el(this.id,k);return[mark(g('a'),near(pn(g('a').value),p.a,.5)),mark(g('b'),near(pn(g('b').value),p.b,5e-5)),mark(g('t'),near(pn(g('t').value),p.t,1e-9)),mark(g('ans'),near(pn(g('ans').value),p.ans,1.01))]},
+steps(p){const s=p.dir>0?'+':'−';return `<ol>
+<li><b>a</b> is the starting amount: <span class="ans">a = ${N(p.a)}</span>.</li>
+<li><b>r</b> as a decimal: ${p.r}% = ${N(p.r/100)}. It ${p.dir>0?'increases, so add':'decreases, so subtract'}: b = 1 ${s} ${N(p.r/100)} = <span class="ans">${N(p.b)}</span>.</li>
+<li><b>Function:</b> <span class="ans m">P(t) = ${N(p.a)}(${N(p.b)})<sup>t</sup></span></li>
+<li><b>t:</b> ${p.y0+p.t} − ${p.y0} = <span class="ans">${p.t}</span>.</li>
+<li><b>Evaluate:</b> P(${p.t}) = ${N(p.a)}(${N(p.b)})<sup>${p.t}</sup> ≈ ${N(p.a*p.b**p.t,3)} ≈ <span class="ans">${N(p.ans)}</span>.</li></ol>`},
+pic(p,shown){const hi=Math.max(p.a,p.ans)*1.18;return{cfg:{xmin:0,xmax:p.t+2,ymin:0,ymax:hi,xf:v=>String(p.y0+v),curves:shown?[{f:x=>p.a*p.b**x,cls:'c-acc'}]:[],hl:[],pts:[{x:0,y:p.a,label:N(p.a)}].concat(shown?[{x:p.t,y:p.ans,label:p.y0+p.t+': '+N(p.ans)}]:[])},veil:!shown&&'Check to see the model',cap:'Horizontal axis shows the year; t = 0 is '+p.y0+'.'}}
+});
+
+/* 5 COMPOUND INTEREST */
+SK.push({id:'interest',name:'Compound interest',title:'Compound interest',
+tip:'A = P(1 + r/n)^(nt) and A = Pe^(rt), what each letter means, and the n values: annually 1, semiannually 2, quarterly 4, monthly 12, daily 365. Remind yourself: round only at the end, to the penny.',
+gen(){let P,r;do{P=ri(10,40)*500;r=ri(25,60)/10}while((P===12000&&r===4.5)||(P===18000&&r===3.8));const t=ri(5,15);
+ const mid=Math.random()<.6?{n:12,w:'monthly'}:pick([{n:4,w:'quarterly'},{n:2,w:'semiannually'},{n:365,w:'daily'}]);
+ const parts=[{n:1,w:'annually'},mid,{n:0,w:'continuously'}].map(o=>({...o,A:Math.round((o.n?P*(1+r/100/o.n)**(o.n*t):P*Math.exp(r/100*t))*100)/100}));
+ return{P,r,t,parts,name:pick(['Maya','Jordan','Ava','Luis','Kenzie','Tate','Brooke','Owen'])}},
+body(p){const i=this.id;return `<p class="prompt">${p.name} invests ${$$(p.P)} in an account that pays ${p.r}% annual interest. How much is in the account after ${p.t} years? Round to the penny.</p>
+<div class="fields">${p.parts.map((o,k)=>`<label for="${i}-p${k}">Compounded ${o.w}</label><div class="ib">$ ${inp(i+'-p'+k,'10em')}</div>`).join('')}</div>`},
+check(p){this.close=false;return p.parts.map((o,k)=>{const v=pn(el(this.id,'p'+k).value),ok=near(v,o.A,.021);if(!ok&&near(v,o.A,0,.01))this.close=true;return mark(el(this.id,'p'+k),ok)})},
+note(){return this.close?' Some answers are close: round only at the very end.':''},
+steps(p){const r=N(p.r/100);return `<ol><li><b>Rate as a decimal:</b> ${p.r}% = ${r}. P = ${N(p.P)}, t = ${p.t}.</li>${p.parts.map(o=>o.n?`<li><b>${o.w[0].toUpperCase()+o.w.slice(1)}, n = ${o.n}:</b> A = ${N(p.P)}(1 + ${r}/${o.n})<sup>${o.n}·${p.t}</sup> = ${N(p.P)}(${N(1+p.r/100/o.n,8)})<sup>${o.n*p.t}</sup> = <span class="ans">${$$(o.A)}</span></li>`:`<li><b>Continuously:</b> A = Pe<sup>rt</sup> = ${N(p.P)}e<sup>${r}·${p.t}</sup> = ${N(p.P)}e<sup>${N(p.r/100*p.t,6)}</sup> = <span class="ans">${$$(o.A)}</span></li>`).join('')}
+<li>On a calculator, type the whole expression at once, for example <span class="m">${p.P}*(1+${r}/12)^(12*${p.t})</span>, so nothing gets rounded early.</li></ol>`},
+pic(p,shown){const mx=Math.max(...p.parts.map(o=>o.A-p.P));return{html:`<div class="alt"><p class="sub" style="margin-top:0">Interest earned on ${$$(p.P)} after ${p.t} years</p><div class="bars">${p.parts.map(o=>`<div><div class="bar-l"><span>Compounded ${o.w}</span><span>${shown?$$(o.A-p.P):'?'}</span></div><div class="track"><div class="fill" style="width:${shown?Math.max(4,(o.A-p.P)/mx*100):0}%"></div></div></div>`).join('')}</div><p class="cap" style="margin-top:14px">${shown?`More compounding earns a little more. Continuous beats annual by ${$$(p.parts[2].A-p.parts[0].A)}.`:'Check to compare the three accounts.'}</p></div>`}}
+});
+
+/* 6 SOLVING */
+const FAM=[{b:2,max:5},{b:3,max:4},{b:5,max:3}];
+SK.push({id:'solve',name:'Solve equations',title:'Solve by rewriting with a common base',
+tip:'The steps: rewrite both sides with the same base, multiply the exponents (power to a power), set the exponents equal, solve. A list of powers of 2, 3 and 5 saves time.',
+gen(){for(let n=0;n<800;n++){const F=pick(FAM),m=ri(1,F.max);let nn=ri(1,F.max);if(nn===m)continue;const p=pick([1,1,2]),q=ri(-5,5);
+ if(Math.random()<.25){const j=nn;if(m===1&&j===1)continue;const x=R(j-m*q,m*p);if(x.d>4)continue;return{F,m,p,q,c:true,j,x}}
+ const r=pick([1,1,2]),s=ri(-5,5),den=m*p-nn*r;if(!den)continue;const x=R(nn*s-m*q,den);if(x.d>4||Math.abs(rv(x))>12)continue;
+ const B1=F.b**m,B2=F.b**nn;if((B1===8&&B2===2&&p===1&&q===-1&&r===1&&s===3)||(B1===27&&B2===3&&p===1&&q===1&&r===1&&s===-5))continue;
+ return{F,m,n:nn,p,q,r,s,c:false,x}}return{F:FAM[0],m:2,n:3,p:1,q:1,r:1,s:-1,c:false,x:R(5)}},
+eq(p){const B1=p.F.b**p.m;return p.c?`${B1}<sup>${lin(p.p,p.q)}</sup> = ${p.F.b**p.j}`:`${B1}<sup>${lin(p.p,p.q)}</sup> = ${p.F.b**p.n}<sup>${lin(p.r,p.s)}</sup>`},
+body(p){const i=this.id;return `<p class="prompt">Solve <span class="m">${this.eq(p)}</span></p><div class="fields"><label for="${i}-x">${X} =</label>${inp(i+'-x','8em')}</div><p class="cap">Fractions are fine, like 5/2.</p>`},
+check(p){return[mark(el(this.id,'x'),near(pn(el(this.id,'x').value),rv(p.x),.006))]},
+steps(p){const b=p.F.b,pw=(e,ex)=>e===1?`${b}<sup>${ex}</sup>`:`(${b}<sup>${e}</sup>)<sup>${ex}</sup>`;
+ const L1=pw(p.m,lin(p.p,p.q)),R1=p.c?`${b}<sup>${p.j}</sup>`:pw(p.n,lin(p.r,p.s));
+ const lp=p.m*p.p,lq=p.m*p.q,rp=p.c?0:p.n*p.r,rq=p.c?p.j:p.n*p.s;
+ const ex=(a,c)=>a?lin(a,c):String(c);
+ return `<ol><li><b>Same base:</b> both sides are powers of ${b}. Rewrite: ${L1} = ${R1}</li>
+<li><b>Multiply the exponents:</b> ${b}<sup>${ex(lp,lq)}</sup> = ${b}<sup>${ex(rp,rq)}</sup></li>
+<li><b>Bases match, so set the exponents equal:</b> ${ex(lp,lq)} = ${ex(rp,rq)}</li>
+<li><b>Solve:</b> ${N(lp-rp)}${X} = ${N(rq-lq)} → <span class="ans">${X} = ${rH(p.x)}</span></li></ol>`},
+pic(p,shown){return{html:`<div class="alt"><p class="sub" style="margin-top:0">Powers to know</p><div class="ladder">${FAM.map(F=>`<div class="${shown&&F.b===p.F.b?'hi':''}"><h3>Base ${F.b}</h3>${Array.from({length:F.max},(_,k)=>`<p>${F.b}<sup>${k+1}</sup> = ${F.b**(k+1)}</p>`).join('')}</div>`).join('')}</div><p class="cap" style="margin-top:14px">${shown?`This problem uses base ${p.F.b}.`:'Find both numbers in the same column.'}</p></div>`}}
+});
+
+/* plotting */
+const nice=r=>{const p=10**Math.floor(Math.log10(r)),n=r/p;return(n<1.5?1:n<3?2:n<7?5:10)*p};
+const ticks=(a,b,n)=>{const s=nice((b-a)/n),o=[];for(let v=Math.ceil(a/s)*s;v<=b+1e-9;v+=s)o.push(+v.toFixed(8));return o};
+const tf=v=>Math.abs(v)>=10000?N(Math.round(v/1000))+'k':N(+v.toFixed(4));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function plot(svg,c,id){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const m={l:48,r:14,t:16,b:32},pw=W-m.l-m.r,ph=H-m.t-m.b;
+ const sx=x=>m.l+(x-c.xmin)/(c.xmax-c.xmin)*pw,sy=y=>m.t+(c.ymax-y)/(c.ymax-c.ymin)*ph;
+ const xs=ticks(c.xmin,c.xmax,W<520?5:8),ys=ticks(c.ymin,c.ymax,H<360?5:7);
+ let o=`<defs><clipPath id="cp-${id}"><rect x="${m.l}" y="${m.t}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+ o+=xs.map(v=>`<line class="g" x1="${sx(v)}" x2="${sx(v)}" y1="${m.t}" y2="${m.t+ph}"/>`).join('');
+ o+=ys.map(v=>`<line class="g" y1="${sy(v)}" y2="${sy(v)}" x1="${m.l}" x2="${m.l+pw}"/>`).join('');
+ if(c.xmin<0&&c.xmax>0)o+=`<line class="ax" x1="${sx(0)}" x2="${sx(0)}" y1="${m.t}" y2="${m.t+ph}"/>`;
+ const y0=c.ymin<0&&c.ymax>0?0:c.ymin;o+=`<line class="ax" y1="${sy(y0)}" y2="${sy(y0)}" x1="${m.l}" x2="${m.l+pw}"/>`;
+ o+=xs.map(v=>`<text class="tk" x="${sx(v)}" y="${H-10}" text-anchor="middle">${esc((c.xf||tf)(v))}</text>`).join('');
+ o+=ys.map(v=>`<text class="tk" x="${m.l-6}" y="${sy(v)+4}" text-anchor="end">${esc(tf(v))}</text>`).join('');
+ o+=`<g clip-path="url(#cp-${id})">`;
+ (c.hl||[]).forEach(h=>{o+=`<line class="${h.cls}" y1="${sy(h.y)}" y2="${sy(h.y)}" x1="${m.l}" x2="${m.l+pw}"/>`});
+ const sp=c.ymax-c.ymin;(c.curves||[]).forEach(cv=>{let d='';for(let k=0;k<=260;k++){const x=c.xmin+(c.xmax-c.xmin)*k/260;let y=cv.f(x);y=Math.max(c.ymin-sp*2,Math.min(c.ymax+sp*2,y));d+=(k?'L':'M')+sx(x).toFixed(1)+' '+sy(y).toFixed(1)}o+=`<path class="${cv.cls}" d="${d}"/>`});
+ o+='</g>';
+ (c.hl||[]).forEach(h=>{if(h.label)o+=`<text class="al" x="${m.l+pw-6}" y="${sy(h.y)+(sy(h.y)<m.t+24?18:-7)}" text-anchor="end">${esc(h.label)}</text>`});
+ (c.pts||[]).forEach(p=>{if(p.y<c.ymin||p.y>c.ymax||p.x<c.xmin||p.x>c.xmax)return;const X=sx(p.x),Y=sy(p.y);o+=`<circle class="${p.cls||'pt'}" cx="${X}" cy="${Y}" r="5.5"/>`;if(p.label){const rt=X<m.l+pw*.62;o+=`<text class="pl" x="${X+(rt?10:-10)}" y="${Y<m.t+20?Y+20:Y-10}" text-anchor="${rt?'start':'end'}">${esc(p.label)}</text>`}});
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o}
+
+/* panels */
+let done={};try{done=JSON.parse(localStorage.getItem('exp-review-done')||'{}')}catch(e){}
+const tabs=document.getElementById('tabs'),main=document.getElementById('main');
+function draw(st){const r=st.sk.pic(st.p,st.shown),fig=st.fig;
+ if(r.html){fig.innerHTML=r.html;fig.style.minHeight='0'}else{if(!fig.querySelector('svg'))fig.innerHTML='<svg role="img" aria-label="Graph"></svg><p class="veil" hidden></p>';plot(fig.querySelector('svg'),r.cfg,st.sk.id);const v=fig.querySelector('.veil');v.hidden=!r.veil;v.textContent=r.veil||''}
+ st.cap.textContent=r.cap||'';st.cap.hidden=!r.cap}
+function fresh(st){st.p=st.sk.gen();st.shown=false;st.body.innerHTML=st.sk.body(st.p);st.steps.hidden=true;st.sb.textContent='Show steps';st.res.textContent='';st.res.className='res';draw(st)}
+function check(st){const r=st.sk.check(st.p),ok=r.filter(Boolean).length;st.shown=true;draw(st);
+ st.res.className='res '+(ok===r.length?'allok':'some');
+ st.res.textContent=ok===r.length?`All ${r.length} correct. Nice work. Try a new problem to lock it in.`:`${ok} of ${r.length} correct. Red needs another look${st.sk.id==='transform'?'; dashed outlines are ones you missed':''}.`+(st.sk.note?st.sk.note():'');
+ if(ok===r.length){done[st.sk.id]=1;try{localStorage.setItem('exp-review-done',JSON.stringify(done))}catch(e){}st.tab.classList.add('done')}}
+SK.forEach((sk,i)=>{
+ const tab=document.createElement('button');tab.className='tab'+(done[sk.id]?' done':'');tab.type='button';tab.setAttribute('role','tab');tab.innerHTML=`<b>${i+1}</b>${sk.name}`;tabs.append(tab);
+ const sec=document.createElement('section');sec.className='panel';sec.id='p-'+sk.id;sec.hidden=true;sec.setAttribute('role','tabpanel');
+ sec.innerHTML=`<div class="work"><h2>${sk.title}</h2><div class="body"></div><div class="btns"><button class="go" type="button">Check answers</button><button class="ghost sb" type="button">Show steps</button><button class="ghost nb" type="button">New problem</button></div><p class="res" aria-live="polite"></p><div class="steps" hidden></div><p class="tip"><b>On your notes sheet?</b> ${sk.tip}</p></div><div class="side"><div class="fig"></div><p class="cap"></p></div>`;
+ main.append(sec);
+ const st=S[sk.id]={sk,sec,tab,body:sec.querySelector('.body'),res:sec.querySelector('.res'),steps:sec.querySelector('.steps'),sb:sec.querySelector('.sb'),fig:sec.querySelector('.fig'),cap:sec.querySelector('.cap')};
+ sec.querySelector('.go').onclick=()=>check(st);
+ st.sb.onclick=()=>{const open=st.steps.hidden;st.steps.innerHTML=sk.steps(st.p);st.steps.hidden=!open;st.sb.textContent=open?'Hide steps':'Show steps';if(open){st.shown=true;draw(st)}};
+ sec.querySelector('.nb').onclick=()=>fresh(st);
+ st.body.addEventListener('input',e=>{const t=e.target.closest('.chip')||e.target;t.classList.remove('ok','bad','miss')});
+ st.body.addEventListener('change',e=>{if(e.target.tagName==='SELECT')e.target.classList.remove('ok','bad')});
+ st.body.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();check(st)}});
+ tab.onclick=()=>{location.hash=sk.id};
+ const ro=new ResizeObserver(()=>{if(!sec.hidden&&!st.sk.pic(st.p,st.shown).html)draw(st)});ro.observe(st.fig);
+ fresh(st)});
+function show(){const id=location.hash.slice(1),k=S[id]?id:SK[0].id;SK.forEach(s=>{const st=S[s.id],on=s.id===k;st.sec.hidden=!on;st.tab.setAttribute('aria-selected',on)});S[k].tab.scrollIntoView({block:'nearest',inline:'nearest'});draw(S[k])}
+window.addEventListener('hashchange',show);
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=SK.findIndex(s=>S[s.id].tab===document.activeElement);if(i<0)return;const n=SK[(i+(e.key==='ArrowRight'?1:SK.length-1))%SK.length];location.hash=n.id;S[n.id].tab.focus()});
+show();
+}
+</script>
+
+</body></html>
